@@ -6,7 +6,11 @@
 <title>WaterArena · Pingyan Hu</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/water.css">
-</head>
+<style>.wa-arch{container-type:inline-size;display:block!important;min-height:0!important;padding:11px!important;background:#f0f0eb;color:#222a39;overflow:visible;text-align:center;font:650 10px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}.wa-arch *{min-width:0;box-sizing:border-box}.wa-arch .wa-heading{margin:0 0 8px;color:#394357;font-size:12px;font-weight:850;text-align:left}.wa-arch .wa-band{padding:6px 7px;background:#e0e8f7;border:1px solid #68778d;font-weight:800}.wa-arch .wa-band small,.wa-arch .wa-box small{display:block;font-size:10px;font-weight:550;line-height:1.35;margin-top:2px}.wa-arch .wa-harness{background:#e1eadf;border-color:#819486}.wa-arch .wa-arrow{font-size:14px;line-height:1.3;color:#606e80;font-weight:850}.wa-arch .wa-stage{border:1px solid #969eab;background:#fffdf7;padding:6px;display:grid;gap:5px}.wa-arch .wa-title{font-size:11px;text-align:left;font-weight:850;color:#2c3a55}.wa-arch .wa-roles,.wa-arch .wa-pair{display:grid;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}.wa-arch .wa-box{padding:5px 4px;min-height:32px;display:flex;flex-direction:column;justify-content:center;border:1px solid #62728c;background:#dce8fc;font-weight:800;overflow-wrap:anywhere}.wa-arch .wa-audit{background:#f5e3ab;border-color:#a48c47}.wa-arch .wa-green{background:#e0edde;border-color:#78937f}.wa-arch .wa-protected{background:#f5e2d7;border-color:#a87e64;border-style:dashed}.wa-arch .wa-note{font-size:10px;color:#485568;line-height:1.4}.wa-arch .wa-eval-flow{display:grid;gap:4px;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:stretch}.wa-arch .wa-loop{align-self:center;font-size:15px;color:#536678;font-weight:850}.wa-arch .wa-output{padding:5px;color:#fff;background:#28364d;border:1px solid #28364d;font-weight:800}.wa-arch .wa-output small{display:block;color:#dbe6f9;font-size:10px;font-weight:550}.wa-arch .wa-gap{margin:5px 0}.wa-arch .wa-flow-label{font-size:10px;color:#485568;margin:1px 0}.wa-arch .wa-detail{font-size:11px}.wa-arch .wa-contract{border:1px solid #84909f;background:#ffffff;padding:5px;font-weight:800}
+@container (min-width:450px){.wa-arch .wa-roles{grid-template-columns:repeat(4,minmax(0,1fr))}.wa-arch .wa-detail{font-size:12px}}
+
+.wa-overview{max-width:860px;margin:auto}.wa-overview .wa-arch{padding:20px!important;background:var(--white);border:1px solid var(--ink);box-shadow:var(--shadow);font-size:13px}.wa-overview .wa-heading{font-size:19px}.wa-overview .wa-title{font-size:15px}.wa-overview .wa-box,.wa-overview .wa-band{padding:10px}.wa-overview .wa-box small,.wa-overview .wa-band small,.wa-overview .wa-note,.wa-overview .wa-flow-label,.wa-overview .wa-output small{font-size:12px}.wa-overview .wa-output{padding:9px}.wa-overview .wa-stage{padding:10px;gap:8px}.wa-overview .wa-arrow{font-size:17px}.wa-overview .wa-pair{gap:8px}.wa-overview .wa-contract{padding:8px}.wa-overview .wa-box{min-height:50px}@media(max-width:600px){.wa-overview .wa-arch{padding:10px!important;font-size:12px}.wa-overview .wa-box,.wa-overview .wa-band{padding:6px}.wa-overview .wa-box small,.wa-overview .wa-band small,.wa-overview .wa-note,.wa-overview .wa-flow-label,.wa-overview .wa-output small{font-size:11px}}
+</style></head>
 <body>
 <header class="topbar">
   <div class="inner">
@@ -42,6 +46,8 @@
       <p style="margin:0;font-size:15.5px;line-height:1.8">如何构建具有<b>真实物理约束、持续交互反馈与自主任务生成能力</b>的学习环境，以评估和发展 Agent 解决复杂现实问题的能力？</p>
     </div>
   </section>
+
+  <section class="block" id="system-architecture"><div class="wa-overview"><div class="visual wa-arch" role="group" aria-label="WaterArena 系统总体架构"><div class="wa-heading">系统总体架构</div><div class="wa-band">共享资源库<small>Knowledge · Model · Strategy · Task</small></div><div class="wa-arrow" aria-hidden="true">↕</div><div class="wa-band wa-harness">Agent Harness<small>跨阶段：上下文 · 工具 · 状态路由 · 预算 · 恢复 · 追踪</small></div><div class="wa-arrow" aria-hidden="true">↕</div><div class="wa-stage"><div class="wa-title">自主任务构建</div><div class="wa-roles"><div class="wa-box "><b>KA</b><small>知识学习</small></div><div class="wa-box "><b>WCA</b><small>物理探索</small></div><div class="wa-box "><b>TDA</b><small>任务设计</small></div><div class="wa-box wa-audit"><b>CA</b><small>独立审查</small></div></div><div class="wa-contract">共享科研状态</div><div class="wa-note">原生物理实验 ↔ 证据积累 · 审查反馈定向修订 ↺</div><div class="wa-contract">Validator &amp; Task Compiler<small> · 校验与冻结</small></div></div><div class="wa-arrow" aria-hidden="true">↓</div><div class="wa-pair"><div class="wa-box wa-green"><b>Task × Setting</b><small>公开任务 · 观测 · 工具</small></div><div class="wa-box wa-protected"><b>Protected Evidence</b><small>隔离参考结果与评分规则</small></div></div><div class="wa-flow-label">求解端仅接收公开契约｜证据仅供独立评测</div><div class="wa-stage"><div class="wa-title">独立求解与动态环境</div><div class="wa-eval-flow"><div class="wa-box "><b>Solver / LLM</b><small>观测 → 决策 → 动作</small></div><span class="wa-loop" aria-hidden="true">⇄</span><div class="wa-box wa-green"><b>World Engine</b><small>原生仿真 · 状态演化与反馈</small></div></div><div class="wa-note">同等 Setting 下与 Engineering Baseline 对照</div><div class="wa-arrow" aria-hidden="true">↓</div><div class="wa-output">Independent Evaluator<small>物理目标 · 约束 · 基线对比 · Episode 轨迹</small></div></div><div class="wa-arrow" aria-hidden="true">↓</div><div class="wa-contract">Benchmark Dashboard · 能力对比 · 轨迹回放</div></div></div></section>
 
   <!-- 01 必要性：背景 / 需求-难点-方案 / 愿景 -->
   <section class="block" id="overview">
@@ -360,7 +366,7 @@
 
   <footer class="foot">
     <span>© Pingyan Hu 2026 · WaterArena</span>
-    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+    <span>项目代码暂不公开</span>
   </footer>
 </main>
 </body>
