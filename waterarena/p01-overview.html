@@ -67,42 +67,43 @@
 
   <!-- 02 需求-难点-方案 -->
   <section class="block">
-    <div class="bhead"><span class="no">02</span><h2>需求 — 难点 — 系统方案</h2><span class="en">Requirements · Challenges · Solutions</span>
-      <p class="hint">四类产品需求分别对应一个核心实现难点，并由一个系统模块承接。</p>
-    </div>
-    <div class="rcs-head">
-      <span class="dlabel" style="margin:0">产品需求</span><span></span>
-      <span class="dlabel" style="margin:0">实现难点</span><span></span>
-      <span class="dlabel" style="margin:0">系统方案</span>
-    </div>
-    <div class="vstack reveal" style="gap:9px">
-      <div class="rcs" style="width:100%">
-        <div class="cell"><b>真实环境</b><small>遵循真实物理规律、可动态演化</small></div>
-        <div class="a">→</div>
-        <div class="cell"><small>非线性、状态依赖，行动后果难以静态模拟</small></div>
-        <div class="a">→</div>
-        <div class="cell sol" style="background:var(--coral-soft)">Physical Simulation<small>接入多类型原生物理仿真引擎</small></div>
+    <div class="bhead"><span class="no">02</span><h2>需求 — 难点 — 系统方案</h2><span class="en">Requirements · Challenges · Solutions</span></div>
+    <div class="rcs-wrap">
+      <p class="box-intro coral">四类产品需求分别对应一个核心实现难点，并由一个系统模块承接。</p>
+      <div class="rcs-head">
+        <div class="ch">产品需求 <small>REQUIREMENTS</small></div><span></span>
+        <div class="ch">实现难点 <small>CHALLENGES</small></div><span></span>
+        <div class="ch sol-h">系统方案 <small>SOLUTIONS</small></div>
       </div>
-      <div class="rcs" style="width:100%">
-        <div class="cell"><b>多样化任务</b><small>不同场景、目标、约束与难度</small></div>
-        <div class="a">→</div>
-        <div class="cell"><small>专业任务依赖领域知识与实验设计，人工构建成本高</small></div>
-        <div class="a">→</div>
-        <div class="cell sol" style="background:var(--blue-soft)">Multi-Agent System<small>问题发现、物理探索、任务设计与独立审查</small></div>
-      </div>
-      <div class="rcs" style="width:100%">
-        <div class="cell"><b>持续交互</b><small>多轮观测—推理—行动—反馈</small></div>
-        <div class="a">→</div>
-        <div class="cell"><small>上下文、工具调用、状态更新与异常恢复难以管理</small></div>
-        <div class="a">→</div>
-        <div class="cell sol" style="background:var(--mint-soft)">Agent Harness<small>统一环境接口、工具契约、调度与验证恢复</small></div>
-      </div>
-      <div class="rcs" style="width:100%">
-        <div class="cell"><b>可验证反馈</b><small>基于实际任务效果的客观评价</small></div>
-        <div class="a">→</div>
-        <div class="cell"><small>开放任务多解，受信息、权限与资源共同影响</small></div>
-        <div class="a">→</div>
-        <div class="cell sol" style="background:var(--butter-soft)">Interactive Benchmark<small>Task × Setting 可组合评测与独立物理评分</small></div>
+      <div class="vstack reveal">
+        <div class="rcs" style="width:100%">
+          <div class="cell" data-label="产品需求"><b>真实环境<span class="en">Realistic Environment</span></b><small>提供遵循真实物理规律、能够动态演化的交互环境，使 Agent 能感知状态并验证行动效果。</small></div>
+          <div class="a">→</div>
+          <div class="cell" data-label="实现难点"><small>复杂系统具有非线性、动态演化、物理约束与状态依赖等特征，静态数据与文本模拟难以准确反映真实行动后果。</small></div>
+          <div class="a">→</div>
+          <div class="cell sol" data-label="系统方案" style="background:var(--coral-soft)">Physical Simulation｜物理仿真环境<small>接入多类型原生物理仿真引擎，将专业物理模型转化为可交互、可计算、可验证的任务环境。</small></div>
+        </div>
+        <div class="rcs" style="width:100%">
+          <div class="cell" data-label="产品需求"><b>多样化任务<span class="en">Diverse Tasks</span></b><small>持续提供具有不同目标、场景、约束与难度的任务，支持 Agent 能力探索与泛化。</small></div>
+          <div class="a">→</div>
+          <div class="cell" data-label="实现难点"><small>专业任务构建依赖领域知识、物理实验与评价标准设计，人工构建成本高，难以规模化与持续扩展。</small></div>
+          <div class="a">→</div>
+          <div class="cell sol" data-label="系统方案" style="background:var(--blue-soft)">Multi-Agent System｜多智能体自主构建<small>通过多智能体协作实现专业问题发现、物理探索、任务设计与独立审查，形成可持续扩展的任务生成机制。</small></div>
+        </div>
+        <div class="rcs" style="width:100%">
+          <div class="cell" data-label="产品需求"><b>持续交互<span class="en">Continuous Interaction</span></b><small>支持 Agent 通过多轮观测、推理、行动与反馈，积累交互经验并动态调整决策。</small></div>
+          <div class="a">→</div>
+          <div class="cell" data-label="实现难点"><small>多步行动会改变后续环境状态，有限观测、长期决策与资源约束，对上下文管理、工具调用、状态更新、权限控制及异常恢复提出更高要求。</small></div>
+          <div class="a">→</div>
+          <div class="cell sol" data-label="系统方案" style="background:var(--mint-soft)">Agent Harness｜交互运行框架<small>建立统一的环境接口、上下文管理、工具调用、状态更新与执行验证机制，支持受约束的多轮交互及轨迹回放。</small></div>
+        </div>
+        <div class="rcs" style="width:100%">
+          <div class="cell" data-label="产品需求"><b>可验证反馈<span class="en">Verifiable Feedback</span></b><small>提供基于实际任务效果的客观评价，为 Agent 能力诊断、策略优化与后续训练提供依据。</small></div>
+          <div class="a">→</div>
+          <div class="cell" data-label="实现难点"><small>开放式任务存在多种有效解法，决策效果受信息条件、工具权限及资源约束共同影响，难以通过单一答案匹配进行评价。</small></div>
+          <div class="a">→</div>
+          <div class="cell sol" data-label="系统方案" style="background:var(--butter-soft)">Interactive Benchmark｜交互式评测体系<small>解耦任务目标与执行条件，构建 Task × Setting 可组合评测机制，结合工程基线与独立物理评分，实现多维能力分析。</small></div>
+        </div>
       </div>
     </div>
   </section>
@@ -111,10 +112,11 @@
   <section class="block">
     <div class="bhead"><span class="no">03</span><h2>长期愿景</h2><span class="en">Research vision</span></div>
     <div class="diagram reveal">
+      <p class="box-intro mint">水系统是第一个验证场景，但 WaterArena 的目标不止于水：我们希望把物理仿真、自主任务构建、Agent 运行框架与可组合评测沉淀为通用基础设施，迁移到更多类型的复杂系统与真实任务，而不局限于城市系统。</p>
       <div class="vision">
         <div class="end blue">
           <b style="font-size:19px">WaterArena</b>
-          <div style="color:var(--muted);font-size:13px;margin-top:4px">水系统验证场景</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px">水系统作为首个验证场景</div>
         </div>
         <div class="a" style="text-align:center;font:900 20px var(--mono);color:#707787">→</div>
         <div class="mid">
@@ -123,7 +125,8 @@
         </div>
         <div class="a" style="text-align:center;font:900 20px var(--mono);color:#707787">→</div>
         <div class="fut">
-          <span>交通系统</span><span>能源系统</span><span>环境系统</span><span>其他城市复杂系统</span>
+          <div class="eg">交通 · 能源 · 环境等领域示例</div>
+          <div class="more-f">科学实验 · 机器人 · 更多复杂真实任务</div>
         </div>
       </div>
       <div style="border-top:1px solid var(--rule);margin-top:20px;padding-top:16px">
