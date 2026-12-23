@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="P04 System Evolution — WaterArena 历史 Bad Case、归因分析与系统迭代。">
+<title>P04 System Evolution · WaterArena</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="index.html">WaterArena</a> / P04 Evolution</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a href="index.html">导览</a>
+      <a href="p01-overview.html">P01</a>
+      <a href="p02-multi-agent.html">P02</a>
+      <a href="p03-harness.html">P03</a>
+      <a class="active" href="p04-evolution.html">P04</a>
+      <a href="p05-benchmark.html">P05</a>
+      <a href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">P04</span><span class="dot"></span> SYSTEM EVOLUTION</div>
+    <h1>Bad Case、归因与系统迭代<span class="en">From role division to knowledge-, state- and evidence-driven infrastructure</span></h1>
+    <p class="lead">架构不是一次设计完成的。两个真实开发案例展示了如何定位失败原因、区分模型与程序职责，并把修复沉淀为 Harness 机制。</p>
+  </section>
+
+  <!-- 01 演进双轨 -->
+  <section class="block">
+    <div class="bhead"><span class="no">01</span><h2>两条演进主线</h2><span class="en">Architecture &amp; Harness evolution</span></div>
+    <div class="evo reveal">
+      <div class="evo-col a">
+        <header>Agent Architecture<small>智能体结构演进</small></header>
+        <div class="evo-step"><div class="idx">1</div><div><b>独立角色分工</b><p>解决产物难以组合、职责错位。</p></div></div>
+        <div class="evo-step"><div class="idx">2</div><div><b>新增 Knowledge Agent</b><p>解决专业知识重复学习。</p></div></div>
+        <div class="evo-step"><div class="idx">3</div><div><b>共享资源与工作空间</b><p>解决信息割裂与成果复用。</p></div></div>
+        <div class="evo-step"><div class="idx">4</div><div><b>开放式动态协作</b><p>解决固定流程与任务类型限制。</p></div></div>
+        <div class="evo-step"><div class="idx">5</div><div><b>构建与评测独立</b><p>明确任务有效性、能力表现与审查目标。</p></div></div>
+      </div>
+      <div class="evo-col h">
+        <header>Agent Harness<small>运行机制演进</small></header>
+        <div class="evo-step"><div class="idx">1</div><div><b>基础 Prompt 与工具调用</b><p>应对重复探索与格式失败。</p></div></div>
+        <div class="evo-step"><div class="idx">2</div><div><b>结构化资源检索</b><p>解决知识获取与上下文相关性。</p></div></div>
+        <div class="evo-step"><div class="idx">3</div><div><b>工具契约与程序编译</b><p>减少非科研决策的机械错误。</p></div></div>
+        <div class="evo-step"><div class="idx">4</div><div><b>状态管理与局部修订</b><p>解决重复审查与历史成果丢失。</p></div></div>
+        <div class="evo-step"><div class="idx">5</div><div><b>可观测与可恢复运行</b><p>支持失败归因、执行记录与轨迹回放。</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Case A -->
+  <section class="block">
+    <div class="bhead"><span class="no">02</span><h2>真实迭代案例</h2><span class="en">Engineering cases from development log</span></div>
+    <div class="case reveal">
+      <div class="chead">
+        <div class="lab">Case A · E09.1 早期开放式探索实验</div>
+        <h3>无效探索与重复工具调用</h3>
+      </div>
+      <div class="cbody">
+        <div class="case-stats">
+          <div class="cs"><div class="v">240<span style="font-size:14px"> 次</span></div><div class="k">构建端调用</div></div>
+          <div class="cs"><div class="v">227<span style="font-size:14px"> 次</span></div><div class="k">资源与知识查询</div></div>
+          <div class="cs"><div class="v red">0<span style="font-size:14px"> 个</span></div><div class="k">有效任务产出</div></div>
+        </div>
+        <div class="attrib">
+          <div class="row find"><div class="rk">问题发现</div><div>Agent 大量调用检索工具，却没有形成有效的科研问题与任务草稿。</div></div>
+          <div class="row root"><div class="rk">根因分析</div><div>上下文交付与分页式检索导致重复枚举，缺少对已取得成果和实际进度的判断。</div></div>
+          <div class="row fix"><div class="rk">机制迭代</div><div>引入角色相关上下文、共享研究状态、重复查询反馈与批量物理实验；允许停滞时保留已有科研成果并交接。</div></div>
+        </div>
+        <p class="note">对应 P03 的 Context Management、Tool Use 与 Orchestration 设计。</p>
+      </div>
+    </div>
+
+    <div class="case reveal" style="margin-top:16px">
+      <div class="chead">
+        <div class="lab">Case B · E16–E18 结构化契约实验</div>
+        <h3>字段引用失败、契约编译与任务修订</h3>
+      </div>
+      <div class="cbody">
+        <div class="flow-v">
+          <div class="step bad">
+            <b>E16 · 字段引用失败 — <span style="color:#c05a3c">7 次知识归属错误</span></b>
+            Agent 在结构化提交时未能正确关联知识主张与对应证据，最终没有形成有效任务。
+          </div>
+          <div class="da">↓ Harness 机制调整</div>
+          <div class="step fix">
+            <b>证据引用解析与契约字段编译下沉到程序</b>
+            由程序负责引用解析与字段编译，Agent 只需作出具有科研意义的选择。
+          </div>
+          <div class="da">↓</div>
+          <div class="step mid">
+            <b>E17 · 结构化设计通过 — <span style="color:#3f7d57">3 份草稿通过本地校验，0 次知识归属错误</span></b>
+            后续仍在审查修订阶段出现失败，尚未完成任务冻结。
+          </div>
+          <div class="da">↓ E18 进一步迭代</div>
+          <div class="step fix">
+            <b>版本管理与增量复审</b>
+            由程序接管任务版本管理，限制局部修订范围，并根据证据依赖关系管理增量复审。
+          </div>
+        </div>
+        <p class="note">口径说明：E16 与 E17 的失败类型和运行条件不同，结果仅说明字段校验环节取得阶段性进展，不能直接宣称整个任务构建成功率得到提升。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 经验 -->
+  <section class="block">
+    <div class="bhead"><span class="no">03</span><h2>沉淀的三条经验</h2><span class="en">Lessons learned</span></div>
+    <div class="grid g3">
+      <div class="panel blue reveal">
+        <h4>分工服务真实需求</h4>
+        <p style="margin:0;font-size:13.5px">增加角色数量并不必然改善协作；职责边界、信息共享与交接机制更关键。</p>
+      </div>
+      <div class="panel mint reveal">
+        <h4>机械负担移出模型</h4>
+        <p style="margin:0;font-size:13.5px">让 Agent 专注判断与推理，由程序保证执行的确定性与可靠性。</p>
+      </div>
+      <div class="panel butter reveal">
+        <h4>评测回到能力目标</h4>
+        <p style="margin:0;font-size:13.5px">任务有效性、科学创新性、经验难度与模型表现需要分别记录和评价。</p>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="p03-harness.html"><div class="pk">← Prev · P03</div><div class="pt">Agent Harness</div></a>
+    <a class="next" href="p05-benchmark.html"><div class="pk">Next · P05</div><div class="pt">Interactive Benchmark →</div></a>
+  </nav>
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="P03 Agent Harness — 上下文、工具契约、调度、验证恢复与可观测性机制。">
+<title>P03 Agent Harness · WaterArena</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="index.html">WaterArena</a> / P03 Harness</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a href="index.html">导览</a>
+      <a href="p01-overview.html">P01</a>
+      <a href="p02-multi-agent.html">P02</a>
+      <a class="active" href="p03-harness.html">P03</a>
+      <a href="p04-evolution.html">P04</a>
+      <a href="p05-benchmark.html">P05</a>
+      <a href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">P03</span><span class="dot"></span> AGENT HARNESS</div>
+    <h1>Agent Harness 与可靠性设计<span class="en">Decouple open-ended reasoning from deterministic execution</span></h1>
+    <p class="lead">面向科学任务自主构建的领域型 Multi-Agent Harness：让 Agent 专注判断与推理，由程序保证状态、工具、调度、验证与恢复的确定性。</p>
+  </section>
+
+  <!-- 01 分层架构 -->
+  <section class="block">
+    <div class="bhead"><span class="no">01</span><h2>分层架构</h2><span class="en">Harness architecture</span></div>
+    <div class="diagram reveal">
+      <div class="layers">
+        <div class="layer agents">
+          <div class="lt">LLM / Agent Layer<small>科学判断与任务决策</small></div>
+          <div class="agent-pills"><span>KA</span><span>WCA</span><span>TDA</span><span>CA</span><span>Solver</span></div>
+        </div>
+        <div style="text-align:center;color:#7a808c;font:800 14px var(--mono)">↓</div>
+        <div class="layer harness">
+          <div class="lt" style="color:var(--mint-ink)">Agent Harness<small>确定性运行与控制机制</small></div>
+          <div class="hmods">
+            <div class="hmod">Context &amp; Memory<small>上下文 · 检索 · 状态</small></div>
+            <div class="hmod">Tools &amp; Contracts<small>注册 · 校验 · 编译</small></div>
+            <div class="hmod">Orchestration<small>路由 · 时钟 · 预算</small></div>
+            <div class="hmod">Validation &amp; Recovery<small>校验 · 修订 · 恢复</small></div>
+            <div class="hmod">Observability<small>日志 · 追溯 · 回放</small></div>
+          </div>
+        </div>
+        <div style="text-align:center;color:#7a808c;font:800 14px var(--mono)">↓</div>
+        <div class="grid g2" style="gap:9px">
+          <div class="layer res">
+            <div class="lt" style="color:var(--blue-ink)">Resource Layer</div>
+            <p style="margin:0;font-size:13px;color:#3c466b">Knowledge / Model / Strategy / Task Banks</p>
+          </div>
+          <div class="layer exec">
+            <div class="lt" style="color:var(--coral-ink)">Execution Layer</div>
+            <p style="margin:0;font-size:13px;color:#6e3b28">Native Simulators · Independent Evaluators</p>
+          </div>
+        </div>
+      </div>
+      <p class="cap">五类机制在不同任务路径中的实现与验证程度存在差异，并随 Bad Case 持续迭代（见 P04）</p>
+    </div>
+  </section>
+
+  <!-- 02 五项机制 -->
+  <section class="block">
+    <div class="bhead"><span class="no">02</span><h2>五项核心机制</h2><span class="en">Problems and designs</span></div>
+    <div class="reveal">
+      <div class="mech">
+        <div class="mname">Context &amp; Memory<small>上下文与记忆</small></div>
+        <div class="prob"><div class="k">实际问题</div>上下文过长、重复查询资源，历史实验成果难以继承。</div>
+        <div class="sol"><div class="k">核心设计</div>按角色与当前任务检索资源，动态组织上下文；共享科研状态与证据引用。</div>
+      </div>
+      <div class="mech">
+        <div class="mname">Tools &amp; Contracts<small>工具与契约</small></div>
+        <div class="prob"><div class="k">实际问题</div>不同仿真引擎接口存在差异，易生成无效参数或错误引用。</div>
+        <div class="sol"><div class="k">核心设计</div>统一工具调用接口与注册机制，结构化参数校验，程序编译并解析字段。</div>
+      </div>
+      <div class="mech">
+        <div class="mname">Orchestration &amp; Runtime<small>运行与调度</small></div>
+        <div class="prob"><div class="k">实际问题</div>多 Agent 反复往返、执行停滞，多轮交互与预算难以管理。</div>
+        <div class="sol"><div class="k">核心设计</div>基于任务状态与审查结果动态路由，维护环境状态、执行时钟与调用预算。</div>
+      </div>
+      <div class="mech">
+        <div class="mname">Validation &amp; Recovery<small>验证与恢复</small></div>
+        <div class="prob"><div class="k">实际问题</div>无效任务、重复修订、局部失败导致已有成果丢失。</div>
+        <div class="sol"><div class="k">核心设计</div>分阶段校验、版本化草稿、定向局部修订、历史成果恢复与独立原生验证。</div>
+      </div>
+      <div class="mech">
+        <div class="mname">Observability &amp; Tracing<small>可观测与追溯</small></div>
+        <div class="prob"><div class="k">实际问题</div>难以判断失败来自模型、任务设计还是执行环境。</div>
+        <div class="sol"><div class="k">核心设计</div>保存请求响应、工具调用、实验回执与状态轨迹，支持失败归因与独立回放。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 设计原则 -->
+  <section class="block">
+    <div class="bhead"><span class="no">03</span><h2>三条设计原则</h2><span class="en">Design principles</span></div>
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="ico">⇱</div>
+        <h3 class="ct">推理—执行解耦</h3>
+        <p>保留 Agent 自主科学判断；字段映射、单位校验、物理仿真等机械操作交由确定性程序，减少与核心推理无关的失败。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico mint">⟳</div>
+        <h3 class="ct">状态驱动调度</h3>
+        <p>依据当前科研状态、已完成实验与审查结论决定下一步；通过局部修订与定向反馈减少重复执行。</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico butter">✓</div>
+        <h3 class="ct">信息隔离与验证</h3>
+        <p>按角色控制资源与工具权限，隔离构建端、求解端与评价信息；以独立物理仿真和评分保障结果可信度。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 关键决策 -->
+  <section class="block">
+    <div class="bhead"><span class="no">04</span><h2>关键架构决策：不增加“总控 LLM”</h2><span class="en">Deterministic host-side coordination</span></div>
+    <div class="panel coral reveal">
+      <p style="margin:0 0 12px;font-size:14.5px;line-height:1.8">三个 Agent 各自局部最优时，是否再增加一个总控 Agent？最终方案是引入<b>宿主侧的确定性协调管理机制</b>，而不是更多模型调用：</p>
+      <div class="grid g2">
+        <div style="background:#ffffffa8;border:1px solid #00000022;border-radius:4px;padding:13px 16px">
+          <b style="color:var(--blue-ink)">交给 Agent</b>
+          <p style="margin:5px 0 0;font-size:13.5px">科学判断、实验设计、任务设计与审查意见。</p>
+        </div>
+        <div style="background:#ffffffa8;border:1px solid #00000022;border-radius:4px;padding:13px 16px">
+          <b style="color:var(--coral-ink)">交给程序</b>
+          <p style="margin:5px 0 0;font-size:13.5px">状态流转、动态路由、身份权限、调用预算与校验恢复。</p>
+        </div>
+      </div>
+      <p class="note" style="margin-bottom:0">避免用更多不确定的模型调用，去解决本可确定化的协调问题。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="p02-multi-agent.html"><div class="pk">← Prev · P02</div><div class="pt">Multi-Agent Architecture</div></a>
+    <a class="next" href="p04-evolution.html"><div class="pk">Next · P04</div><div class="pt">System Evolution →</div></a>
+  </nav>
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

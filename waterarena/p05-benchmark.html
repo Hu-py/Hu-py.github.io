@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="P05 Interactive Benchmark — 交互环境、Task × Setting、工程基线与独立评价。">
+<title>P05 Interactive Benchmark · WaterArena</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="index.html">WaterArena</a> / P05 Benchmark</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a href="index.html">导览</a>
+      <a href="p01-overview.html">P01</a>
+      <a href="p02-multi-agent.html">P02</a>
+      <a href="p03-harness.html">P03</a>
+      <a href="p04-evolution.html">P04</a>
+      <a class="active" href="p05-benchmark.html">P05</a>
+      <a href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">P05</span><span class="dot"></span> INTERACTIVE BENCHMARK</div>
+    <h1>交互环境与可组合评测<span class="en">Native simulation · Task × Setting · Baselines</span></h1>
+    <p class="lead">在原生物理仿真中运行可交互 Episode，解耦“解决什么任务”与“在什么条件下求解”，并以工程基线和独立物理评分衡量真实决策能力。</p>
+  </section>
+
+  <!-- 01 真实环境 -->
+  <section class="block">
+    <div class="bhead"><span class="no">01</span><h2>真实交互环境</h2><span class="en">Interactive episode · Net3 water network</span></div>
+    <div class="shot reveal">
+      <img src="assets/net3-dashboard.png" alt="WaterArena Net3 供水管网交互平台：管网拓扑、水泵状态与时序水位曲线">
+      <div class="cap"><b>Net3 供水系统任务运行界面</b>　管网拓扑与设施状态、轮次决策信息、时间轴回放与水位过程曲线；位置来自模型原始坐标。</div>
+    </div>
+  </section>
+
+  <!-- 02 Task x Setting -->
+  <section class="block">
+    <div class="bhead"><span class="no">02</span><h2>Task × Setting 可组合设计</h2><span class="en">Compositional benchmark instances</span>
+      <p class="hint">任务目标与执行条件解耦，同一任务可在不同信息、权限与资源约束下重复评测。</p>
+    </div>
+    <div class="reveal">
+      <div class="txs">
+        <div class="col task">
+          <h4>Task</h4>
+          <p class="q">Agent 需要解决什么问题？</p>
+          <ul>
+            <li><b>物理系统</b>　<span>供水、排水、地下水等</span></li>
+            <li><b>任务类型</b>　<span>预测、诊断、控制、恢复</span></li>
+            <li><b>任务目标</b>　<span>状态预测、损失最小化等</span></li>
+            <li><b>物理情景</b>　<span>降雨、需求变化、设施故障</span></li>
+          </ul>
+        </div>
+        <div class="times">×</div>
+        <div class="col setting">
+          <h4>Setting</h4>
+          <p class="q">Agent 在什么条件下求解？</p>
+          <ul>
+            <li><b>观测信息</b>　<span>变量、历史观测、可见范围</span></li>
+            <li><b>工具权限</b>　<span>查询、仿真、物理操作</span></li>
+            <li><b>交互方式</b>　<span>一次性计划、持续反馈</span></li>
+            <li><b>资源约束</b>　<span>操作预算、时间、决策间隔</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="instance">
+        <b>Task × Setting = Benchmark Instance</b>
+        <small>具有明确目标、执行条件和评价规则的可复现评测实例</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Episode 案例 -->
+  <section class="block">
+    <div class="bhead"><span class="no">03</span><h2>一个具体 Episode：Net3 供水控制</h2><span class="en">Episode specification</span></div>
+    <div class="kv reveal">
+      <div class="k">Environment 环境</div><div class="v">EPANET 原生供水管网仿真。</div>
+      <div class="k">Observation 观测</div><div class="v">Agent 获准读取的水箱水位、水泵状态等物理量。</div>
+      <div class="k">Action 动作</div><div class="v">在允许的动作空间与决策间隔内控制水泵启停。</div>
+      <div class="k">Constraint 约束</div><div class="v">临时设备故障、干预预算、决策时域与工程约束。</div>
+      <div class="k">Feedback 反馈</div><div class="v">动作后更新的物理状态、水位过程与损失反馈。</div>
+      <div class="k">Objective 目标</div><div class="v">降低累计目标水位损失。</div>
+    </div>
+  </section>
+
+  <!-- 04 开环闭环 -->
+  <section class="block">
+    <div class="bhead"><span class="no">04</span><h2>同一任务的两种求解模式</h2><span class="en">Open-loop vs. closed-loop</span></div>
+    <div class="grid g2">
+      <div class="loopmode reveal">
+        <h4>Open-loop Planning · 开环计划</h4>
+        <p class="sub">一次性生成完整行动计划，执行中不根据新观测调整。</p>
+        <div class="planbar">Agent 一次性生成完整计划</div>
+        <div class="actions">
+          <div class="a">A1</div><div class="a">A2</div><div class="a">A3</div>
+          <div class="a">A4</div><div class="a">A5</div><div class="a">A6</div>
+        </div>
+      </div>
+      <div class="loopmode reveal">
+        <h4>Closed-loop Decision · 闭环决策</h4>
+        <p class="sub">每轮依据最新观测决定下一步，物理环境持续更新。</p>
+        <div class="closed">
+          <div class="pair"><div class="ag">D1</div><div class="st">S1</div></div>
+          <div class="pair"><div class="ag">D2</div><div class="st">S2</div></div>
+          <div class="pair"><div class="ag">D3</div><div class="st">S3</div></div>
+          <div class="pair"><div class="ag">D4</div><div class="st">S4</div></div>
+          <div class="pair"><div class="ag">D5</div><div class="st">S5</div></div>
+          <div class="pair"><div class="ag">D6</div><div class="st">S6</div></div>
+        </div>
+        <div class="loopformula">Observation → Decision → Action → Feedback</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 独立评价 -->
+  <section class="block">
+    <div class="bhead"><span class="no">05</span><h2>独立评价机制</h2><span class="en">Independent evaluation</span></div>
+    <div class="grid g2">
+      <div class="card reveal"><h3 class="ct">Task Performance</h3><p>预测误差、诊断正确性、物理目标损失或恢复效果。</p></div>
+      <div class="card reveal"><h3 class="ct">Constraint Compliance</h3><p>动作合法性、资源预算、工程与安全约束。</p></div>
+      <div class="card reveal"><h3 class="ct">Baseline Comparison</h3><p>相同条件下与工程算法、固定策略或阈值控制比较。</p></div>
+      <div class="card reveal"><h3 class="ct">Trajectory Analysis</h3><p>观测、决策、动作、物理响应及失败过程的独立回放。</p></div>
+    </div>
+    <div class="panel butter reveal" style="margin-top:14px">
+      <p style="margin:0;font-size:14px;line-height:1.8"><b>评测设计原则：</b>将任务有效性、经验难度、模型表现与运行失败分别记录和评价，避免把任务本身的问题误判为 Agent 的能力缺陷。</p>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="p04-evolution.html"><div class="pk">← Prev · P04</div><div class="pt">System Evolution</div></a>
+    <a class="next" href="p06-findings.html"><div class="pk">Next · P06</div><div class="pt">Evaluation &amp; Insights →</div></a>
+  </nav>
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

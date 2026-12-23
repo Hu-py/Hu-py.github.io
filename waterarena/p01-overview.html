@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="P01 Project Overview — WaterArena 项目背景、产品需求、实现难点与长期愿景。">
+<title>P01 Project Overview · WaterArena</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="index.html">WaterArena</a> / P01 Overview</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a href="index.html">导览</a>
+      <a class="active" href="p01-overview.html">P01</a>
+      <a href="p02-multi-agent.html">P02</a>
+      <a href="p03-harness.html">P03</a>
+      <a href="p04-evolution.html">P04</a>
+      <a href="p05-benchmark.html">P05</a>
+      <a href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">P01</span><span class="dot"></span> PROJECT OVERVIEW</div>
+    <h1>项目背景、需求与愿景<span class="en">From answer correctness to real task completion</span></h1>
+    <p class="lead">模型评价正从单次回答的正确性，转向动态环境中的任务完成质量。WaterArena 以水系统为首个验证场景，构建可交互、可生成任务、可独立评分的 Agent 评测基础设施。</p>
+  </section>
+
+  <!-- 01 背景转变 -->
+  <section class="block">
+    <div class="bhead"><span class="no">01</span><h2>为什么需要交互环境</h2><span class="en">Static QA vs. interactive loop</span></div>
+    <div class="grid g2">
+      <div class="diagram reveal" style="margin:0">
+        <p class="dlabel">传统静态问答评测</p>
+        <div class="vstack">
+          <div class="flow">
+            <div class="node gray">固定输入</div><span class="arr">→</span>
+            <div class="node gray">模型作答</div><span class="arr">→</span>
+            <div class="node gray">答案评分</div>
+          </div>
+        </div>
+        <p class="cap">关注给定信息下能否输出正确答案</p>
+      </div>
+      <div class="diagram reveal" style="margin:0">
+        <p class="dlabel">动态环境下的 Agent 任务</p>
+        <div class="vstack">
+          <div class="flow">
+            <div class="node butter">Observation<small>观测与反馈</small></div><span class="arr">→</span>
+            <div class="node blue">Agent<small>多轮决策</small></div><span class="arr">→</span>
+            <div class="node blue">Action<small>工具与动作</small></div>
+          </div>
+          <div class="down">↓ 改变物理状态</div>
+          <div class="flow">
+            <div class="node mint">Physical Environment<small>仿真状态演化</small></div><span class="arr">↺</span>
+            <div class="node mint" style="min-width:150px">新观测与损失反馈</div>
+          </div>
+        </div>
+        <p class="cap">有限观测、资源约束与长期影响下的持续决策</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 需求-难点-方案 -->
+  <section class="block">
+    <div class="bhead"><span class="no">02</span><h2>需求 — 难点 — 系统方案</h2><span class="en">Requirements · Challenges · Solutions</span>
+      <p class="hint">四类产品需求分别对应一个核心实现难点，并由一个系统模块承接。</p>
+    </div>
+    <div class="rcs-head">
+      <span class="dlabel" style="margin:0">产品需求</span><span></span>
+      <span class="dlabel" style="margin:0">实现难点</span><span></span>
+      <span class="dlabel" style="margin:0">系统方案</span>
+    </div>
+    <div class="vstack reveal" style="gap:9px">
+      <div class="rcs" style="width:100%">
+        <div class="cell"><b>真实环境</b><small>遵循真实物理规律、可动态演化</small></div>
+        <div class="a">→</div>
+        <div class="cell"><small>非线性、状态依赖，行动后果难以静态模拟</small></div>
+        <div class="a">→</div>
+        <div class="cell sol" style="background:var(--coral-soft)">Physical Simulation<small>接入多类型原生物理仿真引擎</small></div>
+      </div>
+      <div class="rcs" style="width:100%">
+        <div class="cell"><b>多样化任务</b><small>不同场景、目标、约束与难度</small></div>
+        <div class="a">→</div>
+        <div class="cell"><small>专业任务依赖领域知识与实验设计，人工构建成本高</small></div>
+        <div class="a">→</div>
+        <div class="cell sol" style="background:var(--blue-soft)">Multi-Agent System<small>问题发现、物理探索、任务设计与独立审查</small></div>
+      </div>
+      <div class="rcs" style="width:100%">
+        <div class="cell"><b>持续交互</b><small>多轮观测—推理—行动—反馈</small></div>
+        <div class="a">→</div>
+        <div class="cell"><small>上下文、工具调用、状态更新与异常恢复难以管理</small></div>
+        <div class="a">→</div>
+        <div class="cell sol" style="background:var(--mint-soft)">Agent Harness<small>统一环境接口、工具契约、调度与验证恢复</small></div>
+      </div>
+      <div class="rcs" style="width:100%">
+        <div class="cell"><b>可验证反馈</b><small>基于实际任务效果的客观评价</small></div>
+        <div class="a">→</div>
+        <div class="cell"><small>开放任务多解，受信息、权限与资源共同影响</small></div>
+        <div class="a">→</div>
+        <div class="cell sol" style="background:var(--butter-soft)">Interactive Benchmark<small>Task × Setting 可组合评测与独立物理评分</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 愿景 -->
+  <section class="block">
+    <div class="bhead"><span class="no">03</span><h2>长期愿景</h2><span class="en">Research vision</span></div>
+    <div class="diagram reveal">
+      <div class="vision">
+        <div class="end blue">
+          <b style="font-size:19px">WaterArena</b>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px">水系统验证场景</div>
+        </div>
+        <div class="a" style="text-align:center;font:900 20px var(--mono);color:#707787">→</div>
+        <div class="mid">
+          <b>通用交互学习框架</b>
+          <div>状态 · 动作 · 反馈　任务 · 工具 · 评估</div>
+        </div>
+        <div class="a" style="text-align:center;font:900 20px var(--mono);color:#707787">→</div>
+        <div class="fut">
+          <span>交通系统</span><span>能源系统</span><span>环境系统</span><span>其他城市复杂系统</span>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--rule);margin-top:20px;padding-top:16px">
+        <p class="dlabel">平台能力拓展</p>
+        <div class="flow">
+          <div class="node blue">任务构建</div><span class="arr">→</span>
+          <div class="node butter">能力评测</div><span class="arr">→</span>
+          <div class="node mint">失败归因</div><span class="arr">→</span>
+          <div class="node" style="border-style:dashed">策略优化与训练数据沉淀</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="index.html"><div class="pk">← Hub</div><div class="pt">返回导览</div></a>
+    <a class="next" href="p02-multi-agent.html"><div class="pk">Next · P02</div><div class="pt">Multi-Agent Architecture →</div></a>
+  </nav>
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

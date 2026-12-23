@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="P06 Evaluation & Insights — WaterArena 评测成果、实验洞察与后续探索。">
+<title>P06 Evaluation &amp; Insights · WaterArena</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="index.html">WaterArena</a> / P06 Findings</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a href="index.html">导览</a>
+      <a href="p01-overview.html">P01</a>
+      <a href="p02-multi-agent.html">P02</a>
+      <a href="p03-harness.html">P03</a>
+      <a href="p04-evolution.html">P04</a>
+      <a href="p05-benchmark.html">P05</a>
+      <a class="active" href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">P06</span><span class="dot"></span> EVALUATION &amp; INSIGHTS</div>
+    <h1>评测成果与实验洞察<span class="en">Preliminary findings &amp; ongoing exploration</span></h1>
+    <p class="lead">阶段性实验揭示了静态任务区分度与闭环反馈价值的任务依赖性；以下结果均为小样本开发实验，结论保持相应限定。</p>
+  </section>
+
+  <!-- 01 成果 -->
+  <section class="block">
+    <div class="bhead"><span class="no">01</span><h2>阶段性成果</h2><span class="en">Current progress</span></div>
+    <div class="stats reveal">
+      <div class="stat"><div class="num">45</div><div class="lbl">自主构建任务</div></div>
+      <div class="stat"><div class="num">62</div><div class="lbl">已评分 Task × Setting 组合</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">参与对照评测的模型</div></div>
+      <div class="stat"><div class="num">76</div><div class="lbl">模型 × 基线配对比较</div></div>
+    </div>
+    <ul style="margin:16px 0 0;padding-left:20px;font-size:14px;line-height:1.9;color:#454851">
+      <li>跑通多智能体任务构建与独立评测流程。</li>
+      <li>初步实现原生物理环境下的持续交互决策。</li>
+      <li>建立支持任务管理、能力对比与轨迹回放的可视化研究平台。</li>
+    </ul>
+  </section>
+
+  <!-- 02 发现一 -->
+  <section class="block">
+    <div class="bhead"><span class="no">02</span><h2>发现一：现有静态任务的能力区分度有限</h2><span class="en">Finding 1 · Limited separation on static tasks</span></div>
+    <div class="chartcard reveal">
+      <div class="grid g3" style="gap:10px;margin-bottom:6px">
+        <div><div class="num" style="font:900 32px/1 var(--mono)">4</div><div class="note" style="margin-top:6px">参试模型</div></div>
+        <div><div class="num" style="font:900 32px/1 var(--mono)">19/32</div><div class="note" style="margin-top:6px">完整同题样本</div></div>
+        <div><div class="num" style="font:900 32px/1 var(--mono)">76</div><div class="note" style="margin-top:6px">模型与基线比较次数</div></div>
+      </div>
+      <div style="border-top:1px solid var(--rule);margin:16px 0 14px"></div>
+      <h4 style="font-size:22px;margin-bottom:2px">85.5% 与工程基线持平</h4>
+      <div class="stackbar" role="img" aria-label="优于8次，持平65次，劣于3次">
+        <div class="sb-good" style="width:10.5%">8</div>
+        <div class="sb-flat" style="width:85.5%">65</div>
+        <div class="sb-bad" style="width:4%">3</div>
+      </div>
+      <div class="legend">
+        <span><i style="background:#5f9172"></i>优于 8 次</span>
+        <span><i style="background:#a7aebc"></i>持平 65 次</span>
+        <span><i style="background:#d18a6c"></i>劣于 3 次</span>
+      </div>
+      <p class="note">仅统计四模型及工程基线 B03 均有有效评分的 19 道题，缺分样本不计入。</p>
+    </div>
+    <div class="panel soft reveal" style="margin-top:14px">
+      <p style="margin:0;font-size:14px;line-height:1.8"><b>阶段性发现：</b>在已有同题样本中，大部分模型与工程基线持平，表明当前一次性求解任务集的经验区分度有限，需要引入更丰富的决策条件与交互挑战。</p>
+    </div>
+  </section>
+
+  <!-- 03 发现二 -->
+  <section class="block">
+    <div class="bhead"><span class="no">03</span><h2>发现二：持续反馈的价值具有任务依赖性</h2><span class="en">Finding 2 · Task-dependent value of closed-loop feedback</span></div>
+    <div class="chartcard reveal">
+      <h4>闭环反馈相对开环计划的损失变化</h4>
+      <p class="sub">正值表示损失降低（绿色），负值表示损失升高（珊瑚色）</p>
+      <div class="diverge">
+        <div class="drow"><div class="lab">Net3 · 6h</div><div class="dtrack"><div class="dbar pos" style="width:10.1%"></div></div><div class="dval pos">+20.1%</div></div>
+        <div class="drow"><div class="lab">Net3 · 12h</div><div class="dtrack"><div class="dbar pos" style="width:6.6%"></div></div><div class="dval pos">+13.1%</div></div>
+        <div class="drow"><div class="lab">Net3 · 24h</div><div class="dtrack"><div class="dbar pos" style="width:25.9%"></div></div><div class="dval pos">+51.7%</div></div>
+        <div class="drow"><div class="lab">theta · 6h</div><div class="dtrack"><div class="dbar neg" style="width:24.1%"></div></div><div class="dval neg">−48.1%</div></div>
+        <div class="drow"><div class="lab">theta · 12h</div><div class="dtrack"><div class="dbar neg" style="width:15.1%"></div></div><div class="dval neg">−30.2%</div></div>
+        <div class="drow"><div class="lab">theta · 24h</div><div class="dtrack"><div class="dbar neg" style="width:45.4%"></div></div><div class="dval neg">−90.8%</div></div>
+      </div>
+      <p class="note">单模型、六组完整配对开发实验，每种配置仅一次配对，尚不足以建立因果结论。</p>
+    </div>
+    <div class="panel soft reveal" style="margin-top:14px">
+      <p style="margin:0;font-size:14px;line-height:1.8"><b>阶段性发现：</b>动态交互提供了根据环境反馈调整决策的机会，但 Agent 能否有效利用新增信息，仍取决于具体物理机制、任务目标与执行条件。</p>
+    </div>
+  </section>
+
+  <!-- 04 研究问题 -->
+  <section class="block">
+    <div class="bhead"><span class="no">04</span><h2>从发现到后续研究问题</h2><span class="en">Findings → research questions</span></div>
+    <table class="tbl reveal">
+      <thead><tr><th style="width:170px">实验方向</th><th>初步发现</th><th style="width:30%">引出的研究问题</th></tr></thead>
+      <tbody>
+        <tr><td><b>模型与基线对照</b></td><td>一次性求解任务中，模型与工程基线存在大量持平现象。</td><td>如何提高任务的能力区分度？</td></tr>
+        <tr><td><b>开环与闭环决策</b></td><td>持续交互反馈在不同任务中的收益存在差异。</td><td>Agent 能否有效利用新增观测调整决策？</td></tr>
+        <tr><td><b>物理情景敏感性</b></td><td>不同故障情景下，工程策略的相对表现可能发生变化。</td><td>如何构建真正需要动态决策、具有适应性挑战的任务？</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 05 路线 -->
+  <section class="block">
+    <div class="bhead"><span class="no">05</span><h2>后续探索与路线</h2><span class="en">Ongoing exploration &amp; roadmap</span></div>
+    <div class="grid g4" style="margin-bottom:22px">
+      <div class="card reveal"><div class="ico">▦</div><h3 class="ct">任务多样性</h3><p>扩展物理系统、动态扰动、决策目标与任务类型。</p></div>
+      <div class="card reveal"><div class="ico mint">⟳</div><h3 class="ct">交互复杂性</h3><p>深化长时序决策、部分可观测、动态资源约束与多阶段反馈。</p></div>
+      <div class="card reveal"><div class="ico butter">▥</div><h3 class="ct">能力评测</h3><p>开展多模型、多信息条件与多情景对照，标定难度与能力边界。</p></div>
+      <div class="card reveal"><div class="ico coral">◈</div><h3 class="ct">智能体学习</h3><p>利用生成任务、交互轨迹与物理评价支持策略优化与训练。</p></div>
+    </div>
+    <div class="road reveal">
+      <div class="rstep done"><div class="ph">已实现初步闭环</div><b>自主任务构建与独立评测</b></div>
+      <div class="rstep now"><div class="ph">当前研发重点</div><b>持续交互环境与动态决策评测</b></div>
+      <div class="rstep"><div class="ph">下一阶段</div><b>规模化任务生成与能力标定</b></div>
+      <div class="rstep"><div class="ph">长期目标</div><b>面向复杂系统的 Agent 学习与训练基础设施</b></div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="p05-benchmark.html"><div class="pk">← Prev · P05</div><div class="pt">Interactive Benchmark</div></a>
+    <a class="next" href="index.html"><div class="pk">Hub</div><div class="pt">返回导览 →</div></a>
+  </nav>
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

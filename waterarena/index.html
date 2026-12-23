@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="WaterArena — 面向复杂物理系统的 Agent 交互环境与自主评测平台。">
+<title>WaterArena · Pingyan Hu</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="../portfolio-preview.html">Portfolio</a> / WaterArena</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a class="active" href="index.html">导览</a>
+      <a href="p01-overview.html">P01</a>
+      <a href="p02-multi-agent.html">P02</a>
+      <a href="p03-harness.html">P03</a>
+      <a href="p04-evolution.html">P04</a>
+      <a href="p05-benchmark.html">P05</a>
+      <a href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">WATERARENA</span><span class="dot"></span> AGENTIC BENCHMARK FACTORY</div>
+    <h1>WaterArena<span class="en">Interactive Environment &amp; Autonomous Evaluation for Physical-System Agents</span></h1>
+    <p class="lead">面向复杂物理系统的 Agent 交互环境与自主评测平台：在原生物理仿真中自主构建科学任务，研究模型的多轮决策、工具交互与真实任务完成能力。</p>
+    <div class="hero-chips">
+      <span>Multi-Agent</span><span>Agent Harness</span><span>Physical Simulation</span>
+      <span>Interactive Benchmark</span><span>Task × Setting</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="panel butter reveal">
+      <h4>核心研究问题</h4>
+      <p style="margin:0;font-size:15.5px;line-height:1.8">如何构建具有<b>真实物理约束、持续交互反馈与自主任务生成能力</b>的学习环境，以评估和发展 Agent 解决复杂现实问题的能力？</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="stats reveal">
+      <div class="stat"><div class="num">45</div><div class="lbl">自主构建任务</div></div>
+      <div class="stat"><div class="num">62</div><div class="lbl">已评分 Task × Setting 组合</div></div>
+      <div class="stat"><div class="num">4</div><div class="lbl">参与对照评测的模型</div></div>
+      <div class="stat"><div class="num">76</div><div class="lbl">模型 × 工程基线配对比较</div></div>
+    </div>
+    <p class="note">数据为项目阶段性开发实验结果；仅统计四模型与工程基线均有有效评分的样本，缺分样本不计入。</p>
+  </section>
+
+  <section class="block">
+    <div class="bhead"><span class="no">MAP</span><h2>六个板块导览</h2><span class="en">Project deep dive</span></div>
+    <p class="readhint">首次阅读建议按 <b>P01 → P06</b> 顺序；时间有限可直接查看三个核心机制板块 <b>P02 / P03 / P05</b>。</p>
+
+    <div class="tier"><span class="tk">核心机制</span><span class="tn">系统怎么运转</span><span class="te">Core system design</span></div>
+    <div class="main-grid">
+      <a class="main-card c2" href="p02-multi-agent.html">
+        <span class="go">→</span>
+        <span class="pn">P02</span>
+        <h3>Multi-Agent Architecture</h3><span class="en">多智能体架构</span>
+        <p>KA / WCA / TDA / CA 的职责边界、四类共享资源库，以及审查—反馈—修订闭环。</p>
+        <div class="key-tags"><i>角色分工</i><i>资源库</i><i>动态路由</i></div>
+      </a>
+      <a class="main-card c3" href="p03-harness.html">
+        <span class="go">→</span>
+        <span class="pn">P03</span>
+        <h3>Agent Harness</h3><span class="en">运行与可靠性框架</span>
+        <p>推理与执行解耦的五层机制：上下文、工具契约、调度、验证恢复与可观测性。</p>
+        <div class="key-tags"><i>工具契约</i><i>状态调度</i><i>验证恢复</i></div>
+      </a>
+      <a class="main-card c5" href="p05-benchmark.html">
+        <span class="go">→</span>
+        <span class="pn">P05</span>
+        <h3>Interactive Benchmark</h3><span class="en">交互式评测体系</span>
+        <p>原生仿真环境、Task × Setting 可组合任务、开环/闭环求解与独立物理评分。</p>
+        <div class="key-tags"><i>EPANET</i><i>Task × Setting</i><i>工程基线</i></div>
+      </a>
+    </div>
+
+    <div class="tier"><span class="tk">背景与验证</span><span class="tn">为什么做、如何迭代、测出了什么</span><span class="te">Context · iteration · evidence</span></div>
+    <div class="sub-grid">
+      <a class="sub-card c1" href="p01-overview.html">
+        <span class="pn">P01</span>
+        <span class="st">
+          <h3>Project Overview</h3><span class="en">背景 · 需求 · 难点 · 愿景</span>
+          <p>从静态问答到动态交互，需求—难点—方案的对应关系与长期愿景。</p>
+        </span>
+        <span class="go">→</span>
+      </a>
+      <a class="sub-card c4" href="p04-evolution.html">
+        <span class="pn">P04</span>
+        <span class="st">
+          <h3>System Evolution</h3><span class="en">Bad Case · 归因 · 迭代</span>
+          <p>两个真实失败案例的根因分析，以及架构与 Harness 的双轨演进。</p>
+        </span>
+        <span class="go">→</span>
+      </a>
+      <a class="sub-card c6" href="p06-findings.html">
+        <span class="pn">P06</span>
+        <span class="st">
+          <h3>Evaluation &amp; Insights</h3><span class="en">评测成果与实验洞察</span>
+          <p>模型与基线对照、闭环反馈的任务依赖性，以及后续探索路线。</p>
+        </span>
+        <span class="go">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="diagram reveal">
+      <p class="dlabel">End-to-end loop · 端到端链路</p>
+      <div class="flow">
+        <div class="node blue">Multi-Agent<small>自主任务构建</small></div><span class="arr">→</span>
+        <div class="node mint">Physical Environment<small>原生仿真与任务契约</small></div><span class="arr">→</span>
+        <div class="node butter">LLM &amp; Tool Use<small>独立求解与环境交互</small></div><span class="arr">→</span>
+        <div class="node coral">Independent Evaluation<small>物理验证与基线对比</small></div>
+      </div>
+      <p class="cap">从静态答案匹配，走向自主构建、环境交互与独立评分</p>
+    </div>
+    <div class="tohub"><a href="../portfolio-preview.html">← 返回 Portfolio 项目档案</a></div>
+  </section>
+
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

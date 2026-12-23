@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="P02 Multi-Agent Architecture — WaterArena 角色职责、共享资源库与协作审查机制。">
+<title>P02 Multi-Agent Architecture · WaterArena</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/water.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="mark" href="../portfolio-preview.html">PINGYAN HU</a>
+    <span class="crumbs"><a href="index.html">WaterArena</a> / P02 Architecture</span>
+    <nav class="pagenav" aria-label="WaterArena sections">
+      <a href="index.html">导览</a>
+      <a href="p01-overview.html">P01</a>
+      <a class="active" href="p02-multi-agent.html">P02</a>
+      <a href="p03-harness.html">P03</a>
+      <a href="p04-evolution.html">P04</a>
+      <a href="p05-benchmark.html">P05</a>
+      <a href="p06-findings.html">P06</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker"><span class="tag">P02</span><span class="dot"></span> MULTI-AGENT SYSTEM</div>
+    <h1>多智能体协作与自主任务构建<span class="en">Roles · Shared resources · Review-and-revise loop</span></h1>
+    <p class="lead">将知识获取、物理探索、任务设计与质量审查解耦为职责清晰的 Agent；通过共享科研状态与动态路由，让审查问题定向返回对应角色，而非简单串行流水线。</p>
+  </section>
+
+  <!-- 01 总体架构 -->
+  <section class="block">
+    <div class="bhead"><span class="no">01</span><h2>总体架构：两个关键阶段</h2><span class="en">Construction &amp; independent evaluation</span></div>
+    <div class="diagram reveal">
+      <div class="arch-stage construct">
+        <div class="stitle">01 · Benchmark Construction　任务自主构建</div>
+        <div class="vstack" style="gap:9px">
+          <div class="banks" style="width:100%">Shared Resource Banks<small>Knowledge · Model · Strategy · Task</small></div>
+          <div class="down">↓ 按需检索</div>
+          <div class="arch-row four" style="width:100%">
+            <div class="arch-node">KA<small>知识学习</small></div>
+            <div class="arch-node">WCA<small>物理探索</small></div>
+            <div class="arch-node">TDA<small>任务设计</small></div>
+            <div class="arch-node y">CA<small>独立审查</small></div>
+          </div>
+          <div class="ws" style="width:100%">Shared Research Workspace<small>实验发现 · 证据引用 · 任务草稿 · 审查意见</small></div>
+          <p class="note" style="margin:2px 0">CA 发现证据不足或设计问题时，经共享工作空间<b>定向返回</b> WCA / TDA 补充实验与局部修订。</p>
+          <div class="compiler" style="width:100%">Validator &amp; Task Compiler　契约校验与任务编译</div>
+        </div>
+      </div>
+      <div class="flow" style="margin:12px 0">
+        <div class="node mint">公开 Task × Setting<small>题面 · 观测 · 工具</small></div>
+        <span class="arr">＋</span>
+        <div class="node coral">Protected Evidence<small>参考结果 · 评分规则（隔离）</small></div>
+      </div>
+      <div class="arch-stage eval">
+        <div class="stitle">02 · Independent Evaluation　独立求解与评分</div>
+        <div class="arch-row two">
+          <div class="vstack" style="gap:9px">
+            <div class="arch-node" style="width:100%">Solver Agent<small>在相同条件下独立求解</small></div>
+            <div class="flow" style="width:100%"><span class="arr">动作 ↓ ↑ 反馈</span></div>
+            <div class="arch-node g" style="width:100%">Physical Environment<small>原生物理仿真</small></div>
+          </div>
+          <div class="vstack" style="gap:9px">
+            <div class="arch-node y" style="width:100%">Engineering Baseline<small>工程算法 / 固定策略对照</small></div>
+            <div class="arch-node c" style="width:100%">Independent Evaluator<small>物理评分 · 约束检查 · 轨迹回放</small></div>
+          </div>
+        </div>
+        <p class="cap" style="margin-bottom:0">模型表现 · 基线比较 · 交互轨迹；两阶段以冻结的任务契约衔接，评价依据对求解端隔离</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 角色 -->
+  <section class="block">
+    <div class="bhead"><span class="no">02</span><h2>角色分工</h2><span class="en">Agent roles &amp; deliverables</span></div>
+    <div class="reveal">
+      <div class="role">
+        <div class="who">KA<small>知识学习</small></div>
+        <div><div class="k">核心职责</div><p>检索、解析并组织专业文献、物理机理与工程知识。</p></div>
+        <div><div class="k">关键产出</div><p>知识节点、专业方法与原文证据。</p></div>
+      </div>
+      <div class="role">
+        <div class="who">WCA<small>物理探索</small></div>
+        <div><div class="k">核心职责</div><p>自主选择物理模型、设计实验，发现系统响应与规律。</p></div>
+        <div><div class="k">关键产出</div><p>物理发现、实验记录与可追溯证据。</p></div>
+      </div>
+      <div class="role">
+        <div class="who">TDA<small>任务设计</small></div>
+        <div><div class="k">核心职责</div><p>基于物理发现定义任务目标、输入条件、动作约束与评价方式。</p></div>
+        <div><div class="k">关键产出</div><p>结构化任务草稿与评分契约。</p></div>
+      </div>
+      <div class="role">
+        <div class="who">CA<small>独立审查</small></div>
+        <div><div class="k">核心职责</div><p>审查科学合理性、物理真实性与评价有效性，提出修订要求。</p></div>
+        <div><div class="k">关键产出</div><p>审查结论、补充实验与定向修订要求。</p></div>
+      </div>
+    </div>
+    <p class="note">设计原则：知识获取、物理探索、任务设计与质量审查相互解耦，各角色具有明确的职责、工具权限与交付边界。</p>
+  </section>
+
+  <!-- 03 资源库 -->
+  <section class="block">
+    <div class="bhead"><span class="no">03</span><h2>共享资源体系</h2><span class="en">Shared resource banks</span></div>
+    <div class="grid g4">
+      <div class="card reveal"><div class="ico">BK</div><h3 class="ct">Knowledge Bank</h3><p>专业文献、物理机理、知识图谱与原文证据。</p></div>
+      <div class="card reveal"><div class="ico mint">MB</div><h3 class="ct">Model Bank</h3><p>原生仿真模型、物理拓扑、可观测变量与可控设施。</p></div>
+      <div class="card reveal"><div class="ico butter">SB</div><h3 class="ct">Strategy Bank</h3><p>专业算法、控制策略、适用条件与验证记录。</p></div>
+      <div class="card reveal"><div class="ico coral">TB</div><h3 class="ct">Task Bank</h3><p>历史研究任务、环境配置、评分契约与实验档案。</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="panel soft reveal">
+        <h4>资源库 <span class="en">LONG-TERM</span></h4>
+        <p style="font-size:13.5px;color:#454851;margin:0">负责跨任务、跨实验的长期科研成果积累，复用经过验证的模型与证据。</p>
+      </div>
+      <div class="panel soft reveal">
+        <h4>共享工作空间 <span class="en">PER-TASK</span></h4>
+        <p style="font-size:13.5px;color:#454851;margin:0">负责当前任务中发现、证据、草稿与审查意见在 Agent 之间的交接。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 协作机制 -->
+  <section class="block">
+    <div class="bhead"><span class="no">04</span><h2>协作与审查反馈机制</h2><span class="en">Dynamic routing &amp; independent validation</span></div>
+    <div class="diagram reveal">
+      <div class="collab">
+        <div class="vstack">
+          <div class="node blue" style="width:100%;min-height:52px;font-size:15px">WCA 发现物理现象</div>
+          <div class="down">↓</div>
+          <div class="node blue" style="width:100%;min-height:52px;font-size:15px">TDA 构建任务草稿</div>
+          <div class="down">↓</div>
+          <div class="node butter" style="width:100%;min-height:52px;font-size:15px">CA 独立科学审查</div>
+          <div class="down">↓ 审查通过</div>
+          <div class="node coral" style="width:100%;min-height:52px;font-size:15px">独立原生验证</div>
+          <div class="down">↓</div>
+          <div class="node mint" style="width:100%;min-height:52px;font-size:15px">任务冻结与入库</div>
+        </div>
+        <div>
+          <p class="dlabel">审查问题定向返回</p>
+          <div class="branchbox">证据不足 → 返回 WCA 补充物理实验<small>保留已有发现，不重复探索</small></div>
+          <div class="branchbox">设计不合理 → 返回 TDA 局部修订<small>限定修订范围，而非整稿重做</small></div>
+          <div style="border-top:1px dashed var(--rule);margin-top:18px;padding-top:14px">
+            <p class="dlabel">三项协作设计</p>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.9;color:#3c404a">
+              <li><b>共享科研状态</b>：已验证发现与证据跨 Agent 共享。</li>
+              <li><b>动态协作路由</b>：按审查问题返回对应角色。</li>
+              <li><b>独立审查验证</b>：构建、科学审查与程序验证分离。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="pager">
+    <a href="p01-overview.html"><div class="pk">← Prev · P01</div><div class="pt">Project Overview</div></a>
+    <a class="next" href="p03-harness.html"><div class="pk">Next · P03</div><div class="pt">Agent Harness →</div></a>
+  </nav>
+  <footer class="foot">
+    <span>© Pingyan Hu 2026 · WaterArena</span>
+    <span><a href="https://github.com/Hu-py/WaterArena-Lab" target="_blank" rel="noopener">WaterArena-Lab ↗</a></span>
+  </footer>
+</main>
+<script>
+document.documentElement.classList.add('anim');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
