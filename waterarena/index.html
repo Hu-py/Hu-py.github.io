@@ -6,7 +6,7 @@
 <title>WaterArena · Pingyan Hu</title>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/water.css">
-</head>
+<style>.caseBrief{padding:clamp(18px,4vw,48px) 0 20px;color:#1e2836}.caseBrief .caseMeta{font-size:13px;letter-spacing:.03em;font-weight:650;color:#34528f}.caseBrief h1{font-size:clamp(31px,4.6vw,56px);letter-spacing:-.04em;line-height:1.18;margin:13px 0 23px}.caseBrief h2{font-size:clamp(20px,2.4vw,29px);line-height:1.4;margin:0 0 10px;letter-spacing:-.02em}.caseBrief p{max-width:860px;margin:8px 0 12px;font-size:16px;line-height:1.85;color:#3c4654}.caseBrief .finding{padding:22px 26px;background:#e6edf9;border-radius:10px;margin:24px 0 18px}.caseBrief .finding strong{font-size:18px}.caseBrief .finding b{display:block;font-size:15px;line-height:1.7;color:#264474}.caseLinks{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}.caseLinks a{font-weight:650;font-size:14px;text-decoration:none;color:#294a8a}.caseLinks a:first-child{color:white;background:#243f74;border-radius:7px;padding:11px 16px}.caseLinks a:hover{text-decoration:underline}.caseArchive>summary{cursor:pointer;padding:16px 0;border-top:1px solid #b0b6bd;font-size:15px;font-weight:650}.caseArchive{margin-bottom:22px}@media(max-width:650px){.caseBrief .finding{padding:16px}.caseBrief p,.caseBrief .finding b{font-size:14px}.caseLinks{gap:12px}.caseLinks a{font-size:13px}.caseBrief h1{margin-bottom:18px}}</style></head>
 <body>
 <header class="topbar">
   <div class="inner">
@@ -25,7 +25,7 @@
 </header>
 
 <main class="wrap">
-  <section class="hero">
+  <article class="caseBrief"><div class="caseMeta">实验评估 &nbsp; / &nbsp; 中关村学院 · 科研实习</div><h1>WaterArena</h1><h2>模型和工程基线频繁打平，评测还能区分什么？</h2><p>我把任务目标、可见信息和工程基线分开定义，比较四个模型在同题下的表现。大量平局促使我进一步考察，Agent 能否利用新观测修正下一步动作。</p><div class="finding"><strong>从一次作答走向连续决策</strong><p>19 道四模型与工程基线均有有效评分的任务，共形成 76 次配对比较。其中 65 次持平，占 85.5%。这批样本对模型能力的区分有限。</p><b>进一步在物理仿真中比较开环和闭环策略。六组单模型探索实验中，反馈的收益方向随任务变化，仍需重复验证。</b></div><div class="caseLinks"><a href="p06-findings.html">查看配对实验 →</a><a target="_top" href="../portfolio-preview.html#work">返回能力地图</a></div></article><details class="caseArchive"><summary>展开完整项目介绍与技术专题</summary><section class="hero">
     <div class="kicker"><span class="tag">WATERARENA</span><span class="dot"></span> AGENTIC BENCHMARK FACTORY</div>
     <h1>WaterArena<span class="en">Interactive Environment &amp; Autonomous Evaluation for Physical-System Agents</span></h1>
     <p class="lead">面向复杂物理系统的 Agent 交互环境与自主评测平台：在原生物理仿真中自主构建科学任务，研究模型的多轮决策、工具交互与真实任务完成能力。</p>
@@ -360,7 +360,7 @@
     </div>
   </section>
 
-  <footer class="foot">
+  </details><footer class="foot">
     <span>© Pingyan Hu 2026 · WaterArena</span>
     <span>项目代码暂不公开</span>
   </footer>
