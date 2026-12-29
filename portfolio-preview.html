@@ -112,7 +112,7 @@ body.topic-open{overflow:hidden}
 </section>
 <div class="shortline"><span><b data-i="interncount">2 段实习</b> <span data-i="internnames">中关村学院 / 商汤科技</span></span><span><b data-i="projectcount">5 个项目</b> <span data-i="projecttypes">Agent · 应用 · 科研</span></span><span><b data-i="papers">4 + 2 项成果</b> <span data-i="paperstate">已发表 / 在审</span></span></div>
 <section id="work">
-<div id="product-stories"></div><div id="ability"></div><details class="archiveBox"><summary data-i="allCases">全部项目与技术档案</summary><div id="folders"></div></details></section>
+<div id="ability"></div><div id="product-stories"></div><details class="archiveBox"><summary data-i="allCases">全部项目与技术档案</summary><div id="folders"></div></details></section>
 <section id="learning" class="learning-section"><div class="sectionhead"><h2 data-i="learning">学习与科研成果</h2><span>ACADEMIC ACHIEVEMENTS</span></div><div class="honors"><article class="honor"><strong data-i="honor1">硕士研究生国家奖学金</strong><small>2026</small></article><article class="honor"><strong data-i="honor2">本科校级优秀毕业设计</strong></article><article class="honor"><strong data-i="honor3">多次校级奖学金</strong></article></div><div id="publications-list"></div></section>
 <footer class="footer"><span>© Pingyan Hu 2026</span><span><a href="https://github.com/Hu-py" target="_blank" rel="noopener">GitHub ↗</a> · <a href="mailto:2530161@tongji.edu.cn">Email ↗</a></span></footer>
 </main>
@@ -199,7 +199,7 @@ function drawProductStories(){
   const links=c.links.map(([label,url])=>'<a href="'+esc(url)+'" data-water-topic aria-label="'+esc(c.name+" · "+tr(label))+'">'+esc(tr(label))+' ↗</a>').join("");
   return '<article class="product-story" style="--case-tone:'+esc(c.tone)+'"><div class="product-story-kicker"><span>'+esc(tr(c.tag))+'</span><b>'+esc(c.name)+'</b></div><h3>'+esc(tr(c.q))+'</h3><dl>'+dl+'</dl><div class="proof"><strong>'+esc(c.metric)+'</strong><p>'+esc(tr(c.proof))+'</p></div><p class="boundary">'+esc(tr(c.boundary))+'</p><div class="product-story-actions">'+links+'</div></article>';
  }).join("");
- document.querySelector("#product-stories").innerHTML='<section class="product-stories" aria-labelledby="product-stories-title"><div class="product-story-top"><div><div class="eyeline">'+esc(T("产品案例 / SELECTED CASES","SELECTED PRODUCT CASES"))+'</div><h2 id="product-stories-title">'+esc(T("我如何定义问题、做出取舍并打磨产品","How I define problems, make trade-offs and refine products"))+'</h2><p>'+esc(T("从真实工作中的不确定性出发，定义最小可验证场景，用原型与评测结果决定下一步，而不是只展示最终功能。","Start with uncertainty in a real workflow, specify the smallest testable scenario, then use prototype and evaluation evidence to decide what to improve."))+'</p></div><span class="mini">'+esc(T("发现 → 定义 → 验证 → 迭代","DISCOVER → DEFINE → TEST → REFINE"))+'</span></div><div class="product-story-grid">'+rows+'</div></section>';
+ document.querySelector("#product-stories").innerHTML='<section class="product-stories" aria-labelledby="product-stories-title"><div class="product-story-top"><div><h2 id="product-stories-title">'+esc(T("产品案例","Selected product cases"))+'</h2><p>'+esc(T("从真实工作中的不确定性出发，定义最小可验证场景，用原型与评测结果决定下一步，而不是只展示最终功能。","Start with uncertainty in a real workflow, specify the smallest testable scenario, then use prototype and evaluation evidence to decide what to improve."))+'</p></div><span class="mini">'+esc(T("发现 → 定义 → 验证 → 迭代","DISCOVER → DEFINE → TEST → REFINE"))+'</span></div><div class="product-story-grid">'+rows+'</div></section>';
 }
 
 function drawMap(){
